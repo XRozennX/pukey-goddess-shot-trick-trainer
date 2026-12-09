@@ -1,6 +1,6 @@
-# PUKEY GODDESS SHOT TRICK 多功能修改器（中文修改器 / 存档编辑 / 酒杯透视）
+# 《酒鬼女神的酒诡》多功能修改器（PUKEY GODDESS SHOT TRICK / Drunken Goddess Reflux 中文修改器）
 
-适用于单机游戏 **PUKEY GODDESS SHOT TRICK**（Unreal Engine 5.8.4）的轻量桌面中文辅助工具，集成了**实时内存修改、牌桌酒杯透视、挑战模式跳回合**与 **GVAS 存档编辑 / 全解锁 / 快照备份**功能。
+适用于单机游戏 **《酒鬼女神的酒诡》**（英文名 **Drunken Goddess Reflux** / 原名 **PUKEY GODDESS SHOT TRICK**，民间亦称《吐酒女神》《呕吐女神》，Steam AppID `4150720`，Unreal Engine 5.8.4）的轻量桌面中文辅助工具，集成了**实时内存修改、牌桌酒杯透视、挑战模式跳回合**与 **GVAS 存档编辑 / 全解锁 / 快照备份**功能。
 
 > [!NOTE]
 > 纯 Python **3.10+** 标准库（`tkinter` + `ctypes`）实现，**无需安装任何第三方依赖**，也不包含任何游戏本体资源文件。
@@ -64,6 +64,6 @@ pyw trainer_app.py
 
 ## 适用版本与免责声明
 
-- 本工具基于 Steam 版 **PUKEY GODDESS SHOT TRICK（UE 5.8.4）** 实测编写；游戏后续更新若导致内存结构偏移变化，部分内存读取/修改功能可能失效，不保证长期随补丁跟进维护。
+- 本工具基于 Steam 版 **《酒鬼女神的酒诡》 / PUKEY GODDESS SHOT TRICK / Drunken Goddess Reflux（UE 5.8.4）** 实测编写；游戏后续更新若导致内存结构偏移变化，部分内存读取/修改功能可能失效，不保证长期随补丁跟进维护。
 - 本项目仅供**单机游戏个人辅助、机制研究与存档备份**使用，请自行承担修改存档或内存带来的进度风险。
 - 基于 [MIT License](LICENSE) 开源。
