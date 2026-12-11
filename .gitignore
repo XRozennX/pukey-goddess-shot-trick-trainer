@@ -3,6 +3,7 @@ backups/
 snapshots/
 *.sav
 *.bak
+startup_error.log
 
 # Python 缓存与虚拟环境
 __pycache__/

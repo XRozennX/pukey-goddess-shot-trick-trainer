@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import os
 
 SAVE_DIR_DEFAULT = os.path.expandvars(

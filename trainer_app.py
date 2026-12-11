@@ -1,8 +1,54 @@
+from __future__ import annotations
+
+import ctypes
 import os
 import shutil
 import subprocess
-import tkinter as tk
-from tkinter import messagebox, ttk
+import sys
+import traceback
+
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def _report_fatal_error(stage: str, exc: BaseException):
+    tb = traceback.format_exc()
+    log_path = os.path.join(APP_DIR, "startup_error.log")
+    header = (
+        f"Stage: {stage}\n"
+        f"Python: {sys.version}\n"
+        f"Executable: {sys.executable}\n"
+        f"CWD: {os.getcwd()}\n\n"
+    )
+    try:
+        with open(log_path, "w", encoding="utf-8") as f:
+            f.write(header + tb)
+    except Exception:
+        log_path = "(日志写入失败)"
+
+    msg = (
+        f"修改器启动失败（{stage}）：\n"
+        f"{type(exc).__name__}: {exc}\n\n"
+        f"当前 Python: {sys.version.split()[0]}\n"
+        f"详细错误已记录到：{log_path}\n\n"
+        "常见排查：\n"
+        "1. 请确认已将压缩包完整解压到普通文件夹；\n"
+        "2. 请使用 python.org 官方安装包（勾选 tcl/tk）；\n"
+        "3. 也可以在当前目录打开 cmd 运行 python trainer_app.py 查看完整输出。"
+    )
+    try:
+        ctypes.windll.user32.MessageBoxW(0, msg, "PUKEY 修改器启动失败", 0x10)
+    except Exception:
+        print(header + tb, file=sys.stderr)
+
+
+try:
+    import tkinter as tk
+    from tkinter import messagebox, ttk
+except Exception as _tk_err:
+    if __name__ == "__main__":
+        _report_fatal_error("加载图形界面组件 tkinter", _tk_err)
+        raise SystemExit(1)
+    raise
 
 from game_data import (
     ALL_DRINK_IDS,
@@ -24,7 +70,6 @@ from gvas_save import (
 )
 from ue_memory import HotkeyTracker, UEMemoryClient, is_valid_ptr
 
-APP_DIR = os.path.dirname(os.path.abspath(__file__))
 BACKUP_DIR = os.path.join(APP_DIR, "backups")
 SNAPSHOT_DIR = os.path.join(APP_DIR, "snapshots")
 
@@ -879,9 +924,13 @@ class PukeyTrainerApp:
 
 
 def main():
-    root = tk.Tk()
-    PukeyTrainerApp(root)
-    root.mainloop()
+    try:
+        root = tk.Tk()
+        PukeyTrainerApp(root)
+        root.mainloop()
+    except Exception as exc:
+        _report_fatal_error("初始化窗口", exc)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
